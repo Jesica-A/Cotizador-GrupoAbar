@@ -87,7 +87,7 @@ async function buscarNeumaticos() {
 function copiarParaWhatsApp() {
   if (resultadosActuales.length === 0) return;
 
-  let texto = `*PRECIOS (Si le interesa alguno, indicar marca para consultar stock):*\n\n`;
+  let texto = `*PRECIOS EN EFECTIVO (Indicar marca para consultar stock).* \n *Para financiación en cuotas indicar marca y cantidad:*\n\n`;
   
   // Lista de neumáticos con doble salto de línea
   resultadosActuales.forEach(item => {
@@ -110,12 +110,16 @@ function copiarParaWhatsApp() {
   texto += `\n*CAMIONETA:*\n`;
   texto += `• Balanceos $10.000 c/u\n`;
   texto += `• Alineado $45.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
   
   texto += `\n*AUTO:*\n`;
   texto += `• Balanceos $8.500\n`;
   texto += `• Alineado $35.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
+
+  texto += `\n*3 CUOTAS SIN INTERÉS:*\n`;
+  texto += `• Visa y Mastercard\n`;
+  texto += `• Miércoles y Sábados\n`;
 
   texto += `\n_Grupo Abar Neumáticos_`;
 
