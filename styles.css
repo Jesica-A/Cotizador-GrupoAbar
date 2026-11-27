@@ -203,6 +203,144 @@ button:hover { background: var(--rojo-osc); }
 button:active { transform: scale(.99); }
 
 /* ===================================================== */
+/* ============ TABLA DE NEUMÁTICOS ==================== */
+/* ===================================================== */
+
+.tabla-responsive {
+  overflow-x: auto; /* Permite scroll horizontal si la pantalla es chica */
+  border-radius: 8px;
+  border: 1px solid var(--gris-borde);
+  background: var(--gris);
+}
+
+.tabla-neumaticos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 500px; /* Fuerza un ancho mínimo para que no se aplaste */
+}
+
+.tabla-neumaticos th {
+  background: #202020;
+  color: var(--texto-dim);
+  text-align: left;
+  padding: 12px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--gris-borde);
+  position: sticky;
+  top: 0;
+}
+
+.tabla-neumaticos td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--gris-borde);
+  color: var(--texto);
+  vertical-align: middle;
+}
+
+.tabla-neumaticos tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-neumaticos tr:hover {
+  background: #202020;
+}
+
+/* Carteles de stock */
+.badge-stock {
+  display: inline-block;
+  background: #444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-left: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+}
+
+.badge-stock.critico {
+  background: #856404;
+  color: #fff; /* Amarillo oscuro */
+}
+
+.badge-stock.sin-stock {
+  background: #5a1a1a;
+  color: #ff6b6b; /* Rojo oscuro, igual que tus botones de eliminar */
+}
+
+.precio-celda {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: #8fe6a5; /* Tu color verde de precios */
+  text-align: right;
+  white-space: nowrap;
+}
+
+
+/* ===================================================== */
+/* ============ BUSCADOR DE NEUMÁTICOS ================= */
+/* ===================================================== */
+
+/* Tarjetas de resultados */
+.neumatico-card {
+  background: var(--gris);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.neumatico-marca {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--rojo);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.neumatico-medida {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.neumatico-precio {
+  font-size: 18px;
+  font-weight: 900;
+  color: #8fe6a5; /* Tu verde de precios */
+  font-family: ui-monospace, monospace;
+  margin-top: 4px;
+}
+
+/* Botón de WhatsApp */
+#btnCopiar {
+  background: #25D366;
+  color: #000;
+  font-weight: 800;
+  margin-top: 16px;
+}
+
+#btnCopiar:hover {
+  background: #128C7E;
+  color: #fff;
+}
+
+#btnCopiar.copiado {
+  background: var(--verde);
+  color: #8fe6a5;
+  border: 1px solid var(--verde-borde);
+}
+
+
+/* ===================================================== */
 /* ============ TALLER / TREN DELANTERO ================ */
 /* ===================================================== */
 

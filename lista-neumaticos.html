@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Neumáticos · Grupo Abar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    
+    <a href="index.html" class="btn-volver">← Volver</a>
+
+    <h1>Buscador de Neumáticos</h1>
+    <p class="subtitulo">Ingresá la medida exacta (ej: 185/60r15) para ver las opciones disponibles.</p>
+
+    <div class="campo">
+      <label for="inputMedida">Medida del neumático</label>
+      <input type="text" id="inputMedida" placeholder="Ej: 185/60r15" autocomplete="off">
+      <div class="ayuda">Formato: 185/60r15</div>
+    </div>
+    
+    <button id="btnBuscar" onclick="buscarNeumaticos()">Buscar Neumáticos</button>
+
+    <!-- Contenedor para los resultados -->
+    <div id="resultados-container"></div>
+
+    <!-- Botón para copiar a WhatsApp (oculto por defecto hasta que haya resultados) -->
+    <button id="btnCopiar" onclick="copiarParaWhatsApp()" style="display: none;">
+      📋 Copiar lista para WhatsApp
+    </button>
+
+    <p id="mensajeNoResultados" class="ayuda" style="display: none; text-align: center; margin-top: 20px;">
+      No se encontraron neumáticos con esa medida.
+    </p>
+
+  </div>
+
+  <script src="script-listaneumaticos.js"></script>
+</body>
+</html>
