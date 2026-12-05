@@ -113,12 +113,12 @@ function copiarParaWhatsApp() {
   texto += `\n*CAMIONETA:*\n`;
   texto += `• Balanceos $10.000 c/u\n`;
   texto += `• Alineado $45.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
   
   texto += `\n*AUTO:*\n`;
   texto += `• Balanceos $8.500\n`;
   texto += `• Alineado $35.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
 
   texto += `\n_Grupo Abar Neumáticos_`;
 
