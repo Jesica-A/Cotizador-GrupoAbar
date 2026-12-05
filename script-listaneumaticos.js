@@ -7,14 +7,12 @@ async function cargarDatos() {
     const response = await fetch('lista-neumaticos.json');
     datosNeumaticos = await response.json();
     
-    // Quitamos el primer elemento si es el encabezado
-    if (datosNeumaticos.length > 0 && datosNeumaticos[0].A === 'MARCA') {
+    if (datosNeumaticos.length > 0 && datosNeumaticos[0].Codigo === 'Codigo') {
       datosNeumaticos.shift(); 
     }
     console.log("Datos listos:", datosNeumaticos.length, "neumáticos.");
   } catch (error) {
     console.error("Error al cargar el JSON:", error);
-    alert("Error al cargar la lista. Revisá la consola.");
   }
 }
 
@@ -37,10 +35,9 @@ async function buscarNeumaticos() {
     await cargarDatos();
   }
 
-  // Filtramos usando la clave "B" (MEDIDA)
   resultadosActuales = datosNeumaticos.filter(item => {
-    if (!item.B) return false;
-    const medidaJson = item.B.toLowerCase().replace(/\s+/g, '');
+    if (!item.MEDIDA) return false;
+    const medidaJson = item.MEDIDA.toLowerCase().replace(/\s+/g, '');
     return medidaJson.includes(medidaBuscada);
   });
 
@@ -53,28 +50,32 @@ async function buscarNeumaticos() {
     return;
   }
 
-  // Mostrar botón de copiar
   btnCopiar.style.display = 'block';
 
-  // 3. Renderizar las tarjetas
+  // 3. Renderizar tarjetas
   let html = '';
   
   resultadosActuales.forEach(item => {
-    let precioNum = parseFloat(item.D);
+    const clavePrecio = Object.keys(item).find(k => k.toUpperCase().includes('EFECTIVO'));
+    const precioRaw = clavePrecio ? item[clavePrecio] : 0;
+    
+    // --- SOLUCIÓN ACÁ ---
+    const precioLimpio = String(precioRaw).replace(/[$\s,]/g, '');
+    let precioNum = parseFloat(precioLimpio);
     if (isNaN(precioNum)) precioNum = 0;
+    // --------------------
     
-    // --- REDONDEO A LOS MIL ---
-    // Dividimos por 1000, redondeamos para arriba con Math.ceil, y multiplicamos por 1000
     const precioRedondeado = Math.ceil(precioNum / 1000) * 1000;
-    
     const precioFormateado = new Intl.NumberFormat('es-AR', { 
       maximumFractionDigits: 0 
     }).format(precioRedondeado);
 
     html += `
       <div class="neumatico-card">
-        <div class="neumatico-marca">${item.A || 'S/M'}</div>
-        <div class="neumatico-medida">${item.B || '-'}</div>
+        <div class="neumatico-codigo">${item.Codigo || ''}</div>
+        <div class="neumatico-marca">${item.MARCA || 'S/M'}</div>
+        <div class="neumatico-medida">${item.MEDIDA || '-'}</div>
+        <div class="neumatico-linea">${item.Linea || item.Línea || ''}</div>
         <div class="neumatico-precio">$${precioFormateado}</div>
       </div>
     `;
@@ -87,39 +88,37 @@ async function buscarNeumaticos() {
 function copiarParaWhatsApp() {
   if (resultadosActuales.length === 0) return;
 
-  let texto = `*PRECIOS EN EFECTIVO (Indicar marca para consultar stock).* \n *Para financiación en cuotas indicar marca y cantidad:*\n\n`;
+  let texto = `*Neumáticos disponibles:*\n\n`;
   
-  // Lista de neumáticos con doble salto de línea
   resultadosActuales.forEach(item => {
-    const marca = item.A || 'S/M';
-    const medida = item.B ? item.B.trim() : '';
+    const marca = item.MARCA || 'S/M';
+    const medida = item.MEDIDA ? item.MEDIDA.trim() : '';
     
-    let precioNum = parseFloat(item.D);
+    const clavePrecio = Object.keys(item).find(k => k.toUpperCase().includes('EFECTIVO'));
+    const precioRaw = clavePrecio ? item[clavePrecio] : 0;
+    
+    // --- SOLUCIÓN ACÁ ---
+    const precioLimpio = String(precioRaw).replace(/[$\s,]/g, '');
+    let precioNum = parseFloat(precioLimpio);
     if (isNaN(precioNum)) precioNum = 0;
+    // --------------------
     
-    // --- REDONDEO A LOS MIL ---
     const precioRedondeado = Math.ceil(precioNum / 1000) * 1000;
     const precioFormateado = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(precioRedondeado);
 
-    // El \n\n al final es lo que genera el espacio entre renglones
     texto += `${marca} ${medida} $${precioFormateado}\n\n`;
   });
 
-  // Mensaje de servicios
   texto += `*SERVICIOS DE TALLER*\n`;
   texto += `\n*CAMIONETA:*\n`;
   texto += `• Balanceos $10.000 c/u\n`;
   texto += `• Alineado $45.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
   
   texto += `\n*AUTO:*\n`;
   texto += `• Balanceos $8.500\n`;
   texto += `• Alineado $35.000\n`;
-  texto += `• Promo (4 Balanceos + Alineado) $45.000\n`;
-
-  texto += `\n*3 CUOTAS SIN INTERÉS:*\n`;
-  texto += `• Visa y Mastercard\n`;
-  texto += `• Miércoles y Sábados\n`;
+  texto += `• Promo (4 Balanceos + Alineado) $60.000\n`;
 
   texto += `\n_Grupo Abar Neumáticos_`;
 

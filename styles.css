@@ -306,6 +306,15 @@ button:active { transform: scale(.99); }
   letter-spacing: 0.5px;
 }
 
+.neumatico-codigo {
+  font-size: 10px;
+  color: var(--texto-dim);
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
 .neumatico-medida {
   font-size: 15px;
   font-weight: 600;
@@ -320,6 +329,13 @@ button:active { transform: scale(.99); }
   margin-top: 4px;
 }
 
+.neumatico-linea {
+  font-size: 11px;
+  color: var(--texto-dim);
+  font-style: italic;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
 /* Botón de WhatsApp */
 #btnCopiar {
   background: #25D366;
